@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>How Am I Doing? · Cortina Weight Medicine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./script.js"></script>
+</head>
+<body>
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="Cortina Weight Medicine home"><span class="brand-mark">C</span><span class="brand-name">CORTINA<small>WEIGHT MEDICINE</small></span></a>
+    <div class="topbar-right"><span class="privacy-note"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Your entries stay on this device</span><a class="top-link" href="#about">About this tool <span aria-hidden="true">↗</span></a></div>
+  </header>
+  <main id="dashboard" class="dashboard-content">
+    <nav class="back-nav" aria-label="Website" style="margin:0 0 .75rem"><a class="top-link" href="../other-resources/" style="font-size:.9375rem"><span aria-hidden="true" style="margin:0 4px 0 0">←</span>Other Resources</a></nav>
+    <section class="dashboard-heading"><h1>How am I doing?</h1><span id="reference-status" class="reference-status" role="status"><i aria-hidden="true"></i>Loading reference data</span></section>
+    <div class="dashboard-layout">
+      <section id="explore" class="workspace" aria-labelledby="treatment-title">
+        <form id="patient-form" novalidate>
+          <section class="form-card treatment-card">
+            <h2 id="treatment-title">Your treatment</h2>
+            <div class="form-grid treatment-grid">
+              <label>Medication name<select id="medication" required><option value="">Select medication</option></select></label>
+              <label>Formulation / administration route<select id="formulation" required><option value="">Select formulation</option></select></label>
+              <label>Current dose<select id="dose" required><option value="">Select dose</option></select></label>
+              <label>Type 2 diabetes status<select id="diabetes" required><option value="">Select an option</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+              <fieldset class="duration-field"><legend>Total time on treatment</legend><div class="inline-fields"><input id="total-duration" type="number" min="0.1" step="0.1" inputmode="decimal" placeholder="e.g. 24" required aria-label="Total treatment duration"><select id="total-unit" aria-label="Treatment duration unit"><option value="weeks">weeks</option><option value="months">months</option></select></div></fieldset>
+              <fieldset class="duration-field"><legend>Time at current dose <small>(optional)</small></legend><div class="inline-fields"><input id="dose-duration" type="number" min="0" step="0.1" inputmode="decimal" placeholder="e.g. 8" aria-label="Duration at current dose"><select id="dose-unit" aria-label="Current dose duration unit"><option value="weeks">weeks</option><option value="months">months</option></select></div></fieldset>
+              <label>Weight unit<select id="weight-unit" aria-label="Weight unit"><option value="kg">kg</option><option value="lb">lb</option></select></label>
+              <label>Starting weight<div class="input-unit"><input id="starting-weight" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 100" required><span class="weight-suffix">kg</span></div></label>
+              <label>Current weight<div class="input-unit"><input id="current-weight" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 92" required><span class="weight-suffix">kg</span></div></label>
+              <label>Current weight measurement date<input id="measurement-date" type="date"></label>
+            </div>
+            <details class="optional-details"><summary>Plot my weight history (optional)<span class="summary-plus" aria-hidden="true">＋</span></summary><p class="details-help">Add previous weights to see how your response has changed over time alongside the clinical trial average.</p><div class="history-entry"><label>Recorded weight<input id="history-weight" type="number" min="0" step="any" placeholder="Weight"></label><label>Treatment week<input id="history-week" type="number" min="0" step="0.1" placeholder="Week"></label><button type="button" id="add-weight" class="button button-outline">Add measurement</button></div><div id="weight-list" class="entry-list"></div></details>
+            <div id="form-error" class="form-error" role="alert" aria-live="polite" tabindex="-1"></div>
+            <div class="form-actions"><button type="submit" class="button button-primary">Update comparison <span aria-hidden="true">→</span></button><button type="button" id="clear-button" class="button button-quiet">Clear entries</button></div>
+          </section>
+        </form>
+      </section>
+
+      <section id="results" class="results" aria-label="Your results">
+        <div id="dashboard-empty" class="empty-dashboard card-surface"><span class="empty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18h18M5 14l4-4 3 3 7-8"/><circle cx="19" cy="5" r="1.5"/></svg></span><h2>Your results</h2><p>Enter your treatment and weight details to see your weight change alongside clinical trial evidence.</p></div>
+        <div class="results-content" hidden>
+          <section class="results-card card-surface" aria-labelledby="results-title">
+            <header class="results-head"><h2 id="results-title">Your results</h2><div class="result-context"><strong id="results-absolute">—</strong><small>absolute weight change</small></div></header>
+            <div class="metrics" aria-live="polite"><article class="metric metric-primary"><span id="your-metric-label">Your weight loss</span><strong id="your-metric-value">—</strong><small id="metric-direction">Calculated from your entries</small></article><article id="time-metric-card" class="metric"><span>Time on treatment</span><strong id="results-duration">—</strong><small>Since starting treatment</small></article><article id="published-metric-card" class="metric metric-published"><span id="study-reference-label">Study reference</span><strong id="published-metric-value">—</strong><small id="published-metric-week" class="metric-week"></small><small id="published-metric-note"></small></article></div>
+            <section id="education-card" class="education-card" aria-live="polite" hidden><span class="info-icon" aria-hidden="true">i</span><div><h3 id="education-heading"></h3><div id="education-body"></div></div></section>
+            <p id="comparison-message" class="comparison-message" role="status"></p>
+          </section>
+
+          <section class="chart-card card-surface" aria-labelledby="graph-heading">
+            <header class="chart-title"><h2 id="graph-heading">Change in body weight <span id="graph-purpose" class="graph-purpose" hidden>Educational graph</span></h2><div class="chart-controls"><p id="reference-attribution" class="reference-attribution" hidden></p><div id="chart-legend" class="chart-legend" aria-label="Graph legend"></div></div></header>
+            <p id="dev-trajectory-warning" class="dev-trajectory-warning" role="status" hidden>Preview — digitized research data pending clinical verification.</p>
+            <div class="chart-wrap" role="region" aria-label="Weight change graph; all measurements are available in View the science" tabindex="0"><svg id="weight-chart" viewBox="0 0 760 380" role="img" aria-label="Change in body weight over time: your progress and study participants"></svg><div id="chart-tooltip" class="chart-tooltip" role="status" hidden></div></div>
+            <p id="graph-explanation" class="graph-explanation" hidden></p>
+            <section class="graph-reassurance" aria-label="Reassurance"><h3>Everyone responds differently.</h3><p>The clinical trial average is not a personal weight-loss target or a measure of success. Your response to treatment also includes changes in hunger, appetite, metabolic health and quality of life.</p></section>
+          </section>
+
+          <details class="science-details card-surface"><summary>View the science<span class="summary-plus" aria-hidden="true">＋</span></summary><div id="endpoint-details"></div><div id="trial-details"></div><div id="why-different-body" class="why-different"></div><div id="graph-source" class="comparison-message"></div><aside class="limitations"><span class="info-icon" aria-hidden="true">i</span><p id="limitations-text"></p></aside><div class="chart-table-wrap"><table id="weight-table"><caption>Accessible chart data</caption><thead><tr><th scope="col">Time (week)</th><th scope="col">Your progress</th><th scope="col">Study participants</th></tr></thead><tbody></tbody></table></div><p id="trial-data-caveat" class="muted">The demonstration data shown here are synthetic and do not represent a published study.</p></details>
+          <details class="education-details card-surface"><summary>Why might my experience differ?<span class="summary-plus" aria-hidden="true">＋</span></summary><ul><li>Biology varies between people, including appetite regulation and other body processes.</li><li>Dose escalation schedules and time spent at each dose can differ.</li><li>Treatment interruptions can affect how long someone receives treatment.</li><li>Other medications may affect body weight.</li><li>Clinical trial participants and an individual patient may differ in health history and other characteristics.</li></ul><p>Weight change is only one measure of treatment response. Your health, symptoms and quality of life also matter.</p></details>
+        </div>
+      </section>
+    </div>
+    <section id="about" class="about-note"><p>This resource is for education. It compares your recorded weight with published clinical trial observations. Trial averages are not individual targets or predictions, and this tool does not determine whether a treatment or dose is right for you.</p></section>
+  </main>
+  <footer class="footer"><span>© Cortina Weight Medicine</span><span>Your information stays in this browser</span></footer>
+</body>
+</html>

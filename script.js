@@ -76,3 +76,51 @@ if (player) {
   nextButton.addEventListener("click", () => play(current + 1));
   nextButton.hidden = false;
 }
+
+// Menu button for the navigation on phones and tablets
+const siteHeader = document.querySelector(".site-header");
+const navToggle = document.querySelector(".nav-toggle");
+
+if (siteHeader && navToggle) {
+  const siteNav = document.querySelector("#site-nav");
+
+  const setNavOpen = (open) => {
+    siteHeader.classList.toggle("nav-open", open);
+    navToggle.setAttribute("aria-expanded", String(open));
+    navToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+
+  navToggle.addEventListener("click", () => {
+    setNavOpen(!siteHeader.classList.contains("nav-open"));
+  });
+
+  // Close after choosing a link (some stay on the same page)
+  siteNav.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setNavOpen(false);
+  });
+
+  // Close on a tap anywhere outside the menu and its button
+  document.addEventListener("click", (event) => {
+    if (!siteHeader.classList.contains("nav-open")) return;
+    if (siteNav.contains(event.target) || navToggle.contains(event.target)) return;
+    setNavOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !siteHeader.classList.contains("nav-open")) return;
+    setNavOpen(false);
+    navToggle.focus();
+  });
+
+  // Only one header menu open at a time
+  document.querySelectorAll(".buy-menu").forEach((menu) => {
+    menu.addEventListener("toggle", () => {
+      if (menu.open) setNavOpen(false);
+    });
+  });
+
+  // Back to the desktop navigation when the window is widened
+  window.matchMedia("(min-width: 1051px)").addEventListener("change", (event) => {
+    if (event.matches) setNavOpen(false);
+  });
+}
