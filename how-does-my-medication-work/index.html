@@ -5,31 +5,116 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Does My Medication Work?</title>
 <meta name="claude:search" content="An interactive brain map for patient education about obesity medicines. A person chooses a sensation they have noticed, a medicine, or a brain area, and the matching appetite centres light up on an illustrated side view of the brain with a short plain-language explanation and an optional evidence section with references. Warm white page with navy text and coloured ovals on a pink brain drawing.">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&family=Playfair+Display:ital,wght@0,500;0,600;1,400;1,500&family=Poppins:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css?v=cf9a8a5" />
 <style>
-:root{--bg:#FAF7F2;--card:#FFFFFF;--ink:#1B2A4A;--muted:#5A6478;--line:#E3DED4;--soft:#F1ECE3;--focus:#1B2A4A}
-@media (prefers-color-scheme:dark){:root{--bg:#141A26;--card:#1D2535;--ink:#EEF1F6;--muted:#A9B2C3;--line:#2E3850;--soft:#232C3F;--focus:#EEF1F6}} *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55}
-main{max-width:1160px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:28px;line-height:1.2;margin:8px 0 6px}
-h2{font-size:20px;line-height:1.3;margin:0}
-p{margin:0 0 12px}
-button{font:inherit;color:inherit}
-button:focus-visible,[role=button]:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+:root{--bg:var(--paper);--card:#FFFFFF;--soft:var(--pink-soft)}
+.tool-hero{padding:44px 0 52px}
+.tool-hero h1{font-size:54px}
+.tool-hero .resources-deck{margin-top:16px}
+.tool-back{display:inline-block;margin-bottom:22px;color:#173C55;font-size:16px;font-weight:600}
+.tool-back:hover{text-decoration:underline}
+.tool-page{padding:40px 0 72px;font-size:17px;line-height:1.6}
+.tool-page h2,.tool-page h3{font-family:var(--serif);font-weight:500}
+.tool-page h2{font-size:30px;line-height:1.2;margin:0}
+.tool-page p{margin:0 0 12px}
+.tool-page button{font:inherit;color:inherit}
+.tool-page button:focus-visible,.site:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+@media (max-width:720px){
+.tool-hero{padding:28px 0 32px}
+.tool-hero h1{font-size:38px}
+.tool-page{width:calc(100% - 36px);padding:16px 0 48px}
+.tool-page h2{font-size:26px}
+}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main>
-<nav aria-label="Website" style="margin:0 0 12px"><a href="../other-resources/" style="color:inherit;font-size:15px;text-decoration:none"><span aria-hidden="true">←</span> Other Resources</a></nav>
+    <header class="site-header">
+      <a class="brand" href="../index.html" aria-label="Dr. Sandra Cortina, home">
+        <span class="wordmark"><span class="wordmark-dr">Dr.</span><span class="wordmark-name">Sandra Cortina</span></span>
+      </a>
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="site-nav"
+        aria-label="Open menu"
+      >
+        <span class="nav-toggle-bars" aria-hidden="true"
+          ><span></span><span></span><span></span
+        ></span>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="../index.html#book">The Book</a></li>
+          <li><a href="../index.html#sample">Read a Sample</a></li>
+          <li><a href="../videobook.html">Videobook</a></li>
+          <li><a href="../about.html">About the Author</a></li>
+          <li><a href="../resources.html">Book Resources</a></li>
+          <li><a href="../other-resources/">Other Resources</a></li>
+        </ul>
+      </nav>
+      <details class="buy-menu">
+        <summary class="button button-outline header-cta">
+          Buy in Print <span aria-hidden="true">↓</span>
+        </summary>
+        <div class="buy-menu-panel">
+          <p class="buy-menu-label">Paperback</p>
+          <a
+            href="https://www.amazon.com/dp/1065823002"
+            target="_blank"
+            rel="noopener"
+            >Amazon.com <span aria-hidden="true">↗</span></a
+          >
+          <a
+            href="https://www.amazon.ca/dp/1065823002"
+            target="_blank"
+            rel="noopener"
+            >Amazon.ca <span aria-hidden="true">↗</span></a
+          >
+          <!-- IngramSpark: add the shop link here when available -->
+          <p class="buy-menu-label">eBook</p>
+          <a
+            href="https://www.amazon.com/dp/B0HL72GJ6B"
+            target="_blank"
+            rel="noopener"
+            >Kindle · Amazon.com <span aria-hidden="true">↗</span></a
+          >
+          <a
+            href="https://www.amazon.ca/dp/B0HL72GJ6B"
+            target="_blank"
+            rel="noopener"
+            >Kindle · Amazon.ca <span aria-hidden="true">↗</span></a
+          >
+          <a
+            href="https://books.apple.com/book/id6817152042"
+            target="_blank"
+            rel="noopener"
+            >Apple Books <span aria-hidden="true">↗</span></a
+          >
+        </div>
+      </details>
+    </header>
 
-<header>
-<h1>How Does My Medication Work?</h1>
-<p style="color:var(--muted)">How obesity medicines act on the parts of your brain that control appetite.</p>
-</header>
+<main id="top">
+<section class="resources-hero tool-hero" aria-labelledby="tool-title">
+<div class="section-wrap">
+<nav aria-label="Back"><a class="tool-back" href="../other-resources/"><span aria-hidden="true">←</span> Other Resources</a></nav>
+<h1 id="tool-title">How Does My <em>Medication</em> Work?</h1>
+<p class="resources-deck">How obesity medicines act on the parts of your brain that control appetite.</p>
+</div>
+</section>
 
+<div class="tool-page section-wrap">
 <style>
-.brain{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0 8px;border-bottom:1px solid var(--line)}
-.brain svg{display:block;width:100%;max-width:min(440px,48vh);margin:0 auto;height:auto}
+.brain{position:sticky;top:68px;z-index:2;background:var(--bg);padding:4px 0 8px;border-bottom:1px solid var(--line)}
+.brain svg{display:block;width:100%;max-width:min(440px,42vh);margin:0 auto;height:auto}
 .site{cursor:pointer}
 .site ellipse,.landmark ellipse{stroke-width:2;transition:fill .2s}
 .site text,.landmark text{font-size:16px;font-weight:600;font-family:inherit;fill:#1A1A1A}
@@ -50,8 +135,8 @@ button:focus-visible,[role=button]:focus-visible,summary:focus-visible,a:focus-v
 .layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"tools tools" "panel brain";column-gap:32px;align-items:start}
 .tools{grid-area:tools}
 #panel{grid-area:panel}
-.brain{grid-area:brain;top:16px;border-bottom:none;padding:0}
-.brain svg{max-width:min(560px,105vh)}
+.brain{grid-area:brain;top:112px;border-bottom:none;padding:0}
+.brain svg{max-width:min(560px,90vh)}
 }
 </style>
 <div class="layout">
@@ -93,12 +178,14 @@ button:focus-visible,[role=button]:focus-visible,summary:focus-visible,a:focus-v
 
 <style>
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 12px}
-.tab{padding:12px 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:15px;line-height:1.25;min-height:48px}
-.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab{padding:12px 6px;border:1px solid var(--line);border-radius:2px;background:var(--card);cursor:pointer;line-height:1.25;min-height:50px}
+.tool-page .tab{font-size:16px;font-weight:700}
+.tab:hover,.choice:hover{border-color:var(--blue-deep)}
+.tool-page .tab[aria-selected=true]{background:var(--blue-deep);color:#FFFFFF;border-color:var(--blue-deep)}
 .choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
 .choices[hidden]{display:none}
-.choice{padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;text-align:left;min-height:46px;display:flex;align-items:center;gap:8px;font-size:16px}
-.choice[aria-pressed=true]{border:2px solid var(--ink);padding:10px 13px}
+.choice{padding:11px 14px;border:1px solid var(--line);border-radius:2px;background:var(--card);cursor:pointer;text-align:left;min-height:46px;display:flex;align-items:center;gap:8px;font-size:16px}
+.choice[aria-pressed=true]{border:2px solid var(--pink);background:var(--pink-soft);padding:10px 13px}
 .dot{width:12px;height:12px;border-radius:50%;flex:none}
 </style>
 <section class="tools" aria-label="Choose where to start">
@@ -113,35 +200,63 @@ button:focus-visible,[role=button]:focus-visible,summary:focus-visible,a:focus-v
 </section>
 
 <style>
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:2px;padding:24px 24px 18px;margin-bottom:14px}
 .anat{font-size:14px;color:var(--muted);margin:2px 0 10px}
 .row{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
 .row.wide{grid-template-columns:1fr}
 .row b{font-weight:600}
 .arow{display:flex;align-items:center;gap:8px;font-weight:600}
 .note{font-size:14px;color:var(--muted);margin:10px 0 0}
-.soft{background:var(--soft);border-radius:14px;padding:14px 18px;margin-bottom:14px;font-size:16px}
-.soft h3{font-size:16px;margin:0 0 6px}
-details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
-summary{cursor:pointer;font-weight:600;font-size:16px;padding:6px 0}
+.soft{background:var(--soft);border-top:1px solid var(--pink);border-bottom:1px solid var(--pink);padding:18px 24px;margin-bottom:14px;font-size:16px}
+.soft h3{font-size:22px;line-height:1.3;margin:0 0 8px}
+.card details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+.card summary{cursor:pointer;font-weight:700;font-size:16px;padding:6px 0;color:var(--blue-deep)}
 .ev{font-size:15px;padding:10px 0;border-top:1px solid var(--line)}
 .ev:first-of-type{border-top:none}
 .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-bottom:4px}
-.ev a{color:inherit}
+.ev a{color:var(--blue-deep);text-decoration:underline}
 .refs{font-size:13px;color:var(--muted);margin-top:4px}
-footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:24px}
+.tool-notes{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:18px;margin-top:32px}
 </style>
 <section id="panel" aria-live="polite">
-<div class="soft">Choose something you have noticed, the medicine you take, or a brain area. The matching parts of the brain will light up, with a short explanation.</div>
+<div class="soft">Choose something you have noticed. The matching parts of the brain will light up, with a short explanation.</div>
 </section>
 </div>
 
-<footer>
+<div class="tool-notes">
 <p>This page is for education. It does not replace advice from your own healthcare provider.</p>
 <p>It collects no personal information. Content last reviewed December 2026.</p>
-</footer>
-
+</div>
+</div>
 </main>
+
+    <footer class="site-footer">
+      <div class="footer-main">
+        <a class="footer-identity" href="../index.html" aria-label="Home">
+          <span class="wordmark wordmark-footer"><span class="wordmark-dr">Dr.</span><span class="wordmark-name">Sandra Cortina</span></span>
+          <span class="footer-byline">Author of <em>Running on Empty</em></span>
+        </a>
+
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../index.html#book">The Book</a>
+          <a href="../index.html#sample">Read a Sample</a>
+          <a href="../videobook.html">Videobook</a>
+          <a href="../index.html#free-download">Free Download</a>
+          <a href="../about.html">About the Author</a>
+          <a href="../resources.html">Book Resources</a>
+          <a href="../other-resources/">Other Resources</a>
+        </nav>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>Copyright © 2026 Sandra Cortina. All rights reserved.</p>
+        <p>
+          This website and book are for educational purposes and are not a
+          substitute for individual medical advice.
+        </p>
+      </div>
+    </footer>
 <script>
 /* ============================================================
    CONTENT. Everything a reader sees is defined in this block.
@@ -185,7 +300,7 @@ const FULLNESS_BOX = {title:"Two kinds of fullness", rows:[
 /* The four brain areas. "evidence" items are [label, text, reference keys]. */
 const AREAS = {
   h:{title:"Hunger and fullness centre", anatomy:"Hypothalamus (Hyp)",
-     job:"Decides whether you feel hungry or full between meals.",
+     job:"This centre keeps track of how much energy your body needs. It reads signals from your gut, your blood and your fat stores. It turns hunger up around mealtimes, when your body needs nourishment, and turns fullness up once you have eaten.",
      rows:[["GLP-1","Turns the fullness signal up (satiety)"],["GIP","Turns the hunger signal down"],["Bupropion","Turns the fullness signal up (satiety)"],["Naltrexone","Keeps the fullness signal switched on (satiety)"],["Phentermine","Turns the fullness signal up (satiety)"],["Topiramate","Turns the hunger signal down"]],
      notes:[], fullness:true,
      evidence:[
@@ -232,7 +347,7 @@ const AREAS = {
 const SENSATIONS = [
   {q:"I feel full sooner", k:["b"], x:"Fullness is building earlier in the meal, so you are satisfied with less. This is satiation."},
   {q:"I stay full longer", k:["h"], x:"The fullness signal stays on between meals, so hunger takes longer to return. This is satiety."},
-  {q:"I\u2019m less hungry", k:["h"], x:"The hunger signal itself is turned down."},
+  {q:"I\u2019m less hungry", k:["h"], x:"Hunger is the appetite that comes and goes around mealtimes and keeps us nourished. It is different from cravings or thinking about food when your body does not need it. When you feel less hungry, this mealtime signal has been turned down."},
   {q:"I\u2019m starting to feel hungry again", k:["h"], x:"After weight loss, your body pushes hunger back up to defend its earlier weight. This is biology, and it is worth raising with your prescriber."},
   {q:"I have fewer cravings", k:["r"], x:"Tempting food has less pull, so it is easier to pass by."},
   {q:"I think about food less", k:["r"], x:"The background chatter about food, often called food noise, is quieter."},
@@ -251,6 +366,12 @@ const MEDICINES = [
   {n:"Naltrexone-bupropion", s:"Naltrexone plus bupropion", note:"", a:[["h","Turns the fullness signal up and keeps it switched on (satiety)"],["r","Lowers the pleasure pull of food"],["c","Supports self-control around food"]]},
   {n:"Phentermine-topiramate", s:"Phentermine plus topiramate", note:"Available in the United States only.", a:[["h","Turns the fullness signal up (satiety) and the hunger signal down"],["c","Supports self-control around food"]]}
 ];
+/* The message shown when each tab is opened, before anything is chosen. */
+const PROMPTS = {
+  s:"Choose something you have noticed. The matching parts of the brain will light up, with a short explanation.",
+  m:"Choose the medicine you take. The parts of the brain it acts on will light up, with a short explanation of what it does in each one.",
+  a:"Choose a brain area. It will light up, with a short explanation of what it does and which medicines act there."
+};
 /* ===================== END OF CONTENT ===================== */
 
 const $ = (sel, root) => (root || document).querySelector(sel);
@@ -308,6 +429,8 @@ $("#ch-a").innerHTML = ["h","r","c","b"].map(k => '<button class="choice" data-i
 document.addEventListener("click", e => {
   const tab = e.target.closest(".tab");
   if (tab){
+    /* Opening a different tab clears the last choice and shows that tab's message. */
+    if (tab.getAttribute("aria-selected") !== "true") draw([], '<div class="soft">' + esc(PROMPTS[tab.dataset.tab]) + '</div>', "");
     $$(".tab").forEach(t => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
     ["s","m","a"].forEach(id => { $("#ch-" + id).hidden = id !== tab.dataset.tab; });
     return;
@@ -328,5 +451,6 @@ document.addEventListener("keydown", e => {
   if (site && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); showArea(site.dataset.k); }
 });
 </script>
+<script src="../script.js"></script>
 </body>
 </html>
