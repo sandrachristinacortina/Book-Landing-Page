@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Does My Medication Work?</title>
+<meta name="claude:search" content="An interactive brain map for patient education about obesity medicines. A person chooses a sensation they have noticed, a medicine, or a brain area, and the matching appetite centres light up on an illustrated side view of the brain with a short plain-language explanation and an optional evidence section with references. Warm white page with navy text and coloured ovals on a pink brain drawing.">
+<style>
+:root{--bg:#FAF7F2;--card:#FFFFFF;--ink:#1B2A4A;--muted:#5A6478;--line:#E3DED4;--soft:#F1ECE3;--focus:#1B2A4A}
+@media (prefers-color-scheme:dark){:root{--bg:#141A26;--card:#1D2535;--ink:#EEF1F6;--muted:#A9B2C3;--line:#2E3850;--soft:#232C3F;--focus:#EEF1F6}} *{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.55}
+main{max-width:1160px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:20px;line-height:1.3;margin:0}
+p{margin:0 0 12px}
+button{font:inherit;color:inherit}
+button:focus-visible,[role=button]:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<nav aria-label="Website" style="margin:0 0 12px"><a href="../other-resources/" style="color:inherit;font-size:15px;text-decoration:none"><span aria-hidden="true">←</span> Other Resources</a></nav>
+
+<header>
+<h1>How Does My Medication Work?</h1>
+<p style="color:var(--muted)">How obesity medicines act on the parts of your brain that control appetite.</p>
+</header>
+
+<style>
+.brain{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0 8px;border-bottom:1px solid var(--line)}
+.brain svg{display:block;width:100%;max-width:min(440px,48vh);margin:0 auto;height:auto}
+.site{cursor:pointer}
+.site ellipse,.landmark ellipse{stroke-width:2;transition:fill .2s}
+.site text,.landmark text{font-size:16px;font-weight:600;font-family:inherit;fill:#1A1A1A}
+.landmark ellipse{fill:#FFFFFF;stroke:#000000;stroke-width:.75}
+.site[data-k=c] ellipse{fill:#F9E1F6;stroke:#961E8C}
+.site[data-k=r] ellipse{fill:#FCEBE5;stroke:#B8431F}
+.site[data-k=h] ellipse{fill:#E3F3EE;stroke:#0F6E56}
+.site[data-k=b] ellipse{fill:#D6E9FB;stroke:#185FA5}
+/* A lit area fills with its own colour. */
+.site.on ellipse{stroke:#1B2A4A;stroke-width:3}
+.site.on text{fill:#FFFFFF}
+.site.on[data-k=c] ellipse{fill:#961E8C}
+.site.on[data-k=r] ellipse{fill:#B8431F}
+.site.on[data-k=h] ellipse{fill:#0F6E56}
+.site.on[data-k=b] ellipse{fill:#185FA5}
+/* Wide screens: text on the left, brain on the right. Phones: brain on top. */
+@media (min-width:760px){
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"tools tools" "panel brain";column-gap:32px;align-items:start}
+.tools{grid-area:tools}
+#panel{grid-area:panel}
+.brain{grid-area:brain;top:16px;border-bottom:none;padding:0}
+.brain svg{max-width:min(560px,105vh)}
+}
+</style>
+<div class="layout">
+<section class="brain" aria-label="Brain map">
+<svg viewBox="4 4 332 284" role="group" aria-label="Side view of the brain. Coloured ovals mark the appetite centres.">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.6 L10 5 L0 9.4 Z" fill="#1A1A1A"/></marker>
+<radialGradient id="gCortex" cx="0.45" cy="0.36" r="0.68"><stop offset="0" stop-color="#EFCFC8"/><stop offset="0.65" stop-color="#E3B5AC"/><stop offset="1" stop-color="#C98D83"/></radialGradient>
+<radialGradient id="gCereb" cx="0.45" cy="0.4" r="0.7"><stop offset="0" stop-color="#C9776C"/><stop offset="1" stop-color="#96443C"/></radialGradient>
+<linearGradient id="gStem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C98D83"/><stop offset="0.45" stop-color="#EBC5BD"/><stop offset="1" stop-color="#C08077"/></linearGradient>
+<clipPath id="cCortex"><path d="M16 128 C11 110 17 92 30 83 C34 66 49 53 66 49 C77 34 97 26 114 27 C130 15 152 13 168 18 C186 11 208 15 221 24 C240 23 258 33 268 45 C286 50 299 63 303 77 C317 88 323 106 320 120 C328 134 324 151 313 158 C305 168 290 171 277 167 C262 173 248 184 232 192 C214 204 184 213 162 208 C140 212 114 206 103 194 C96 188 93 181 94 174 C82 190 56 187 44 176 C27 169 16 150 16 128 Z"/></clipPath>
+<clipPath id="cCereb"><path id="cerebShape" d="M222 200 C224 178 250 160 280 160 C304 160 320 172 319 190 C318 214 296 234 268 234 C244 234 224 222 222 200 Z"/></clipPath>
+<g id="folds" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M176 17 C170 34 186 44 178 60 C172 74 184 84 175 100 C171 108 173 114 169 122"/><path d="M146 18 C151 34 138 44 146 58 C154 72 140 82 146 96 C150 104 146 110 144 118"/><path d="M206 16 C198 32 213 42 206 56 C198 70 212 78 204 92 C200 100 205 108 198 118"/><path d="M122 25 C117 36 129 44 120 54 C112 62 99 56 91 66 C83 74 71 67 62 76 C57 81 50 78 46 72"/><path d="M66 49 C74 55 86 46 94 51 C101 55 107 49 107 40"/><path d="M146 58 C138 64 134 60 128 67 C121 75 127 84 117 90 C107 95 101 86 91 92"/><path d="M30 83 C38 92 48 86 56 92 C64 97 74 92 78 84"/><path d="M146 96 C134 98 126 95 119 103 C112 110 103 104 98 112"/><path d="M17 116 C22 120 21 128 27 132"/><path d="M22 146 C32 150 40 143 50 147 C62 151 78 143 90 148"/><path d="M94 122 C89 132 99 140 95 150 C92 158 100 162 106 160"/><path d="M30 162 C40 160 44 168 56 166 C68 164 78 172 92 168"/><path d="M162 30 C158 40 166 46 162 56 C158 66 164 72 160 82"/><path d="M192 30 C188 40 196 48 192 58 C187 70 194 76 189 88"/><path d="M234 25 C226 38 241 44 235 56 C228 66 239 74 231 84 C224 92 233 100 226 110"/><path d="M206 56 C214 62 224 53 235 56"/><path d="M204 92 C212 88 220 92 226 98"/><path d="M260 39 C250 48 263 56 257 66 C250 76 263 82 255 92 C250 98 252 104 246 110"/><path d="M257 66 C266 71 272 61 282 65 C289 68 294 64 297 62"/><path d="M303 78 C292 80 294 91 284 93 C275 95 272 86 264 84"/><path d="M319 104 C309 101 303 111 294 107 C286 103 280 112 272 108 C264 104 258 110 252 106"/><path d="M322 128 C312 122 306 132 298 128 C288 123 282 133 272 128 C262 123 254 130 244 126"/><path d="M316 154 C307 145 298 153 289 147 C281 142 273 150 264 144 C256 139 250 144 240 139"/><path d="M280 166 C274 157 264 164 255 157 C250 153 244 158 238 155"/><path d="M302 162 C299 156 293 160 288 159"/><path d="M106 186 C120 177 132 184 146 176 C160 169 172 178 186 171 C204 162 220 170 238 160"/><path d="M116 201 C131 192 146 200 160 191 C174 184 188 194 202 186 C216 178 230 184 246 173"/><path d="M146 176 C150 182 146 188 150 195"/><path d="M202 186 C206 192 202 196 206 200"/><path d="M284 50 C280 56 286 60 282 65"/><path d="M308 90 C302 94 306 100 302 107"/><path d="M82 40 C86 44 84 48 88 51"/><path d="M46 62 C50 66 56 60 60 64"/></g>
+</defs>
+<g aria-hidden="true">
+<path d="M186 190 C196 210 206 226 214 246 C219 260 226 272 236 280 C244 284 254 281 256 274 C250 262 248 246 247 230 C246 214 244 202 240 188 Z" fill="url(#gStem)" stroke="#8E4A42" stroke-width="1.2"/>
+<use href="#cerebShape" fill="url(#gCereb)" stroke="#7A342D" stroke-width="1.4"/>
+<g clip-path="url(#cCereb)" fill="none" stroke="#7A342D" stroke-width="1.1"><path d="M222 189.0 C244 167.0 282 164.0 322 167.0"/><path d="M222 191.2 C244 173.2 282 170.2 322 173.8"/><path d="M222 193.4 C244 179.4 282 176.4 322 180.6"/><path d="M222 195.6 C244 185.6 282 182.6 322 187.4"/><path d="M222 197.8 C244 191.8 282 188.8 322 194.2"/><path d="M222 200.0 C244 198.0 282 195.0 322 201.0"/><path d="M222 202.2 C244 204.2 282 201.2 322 207.8"/><path d="M222 204.4 C244 210.4 282 207.4 322 214.6"/><path d="M222 206.6 C244 216.6 282 213.6 322 221.4"/><path d="M222 208.8 C244 222.8 282 219.8 322 228.2"/><path d="M222 211.0 C244 229.0 282 226.0 322 235.0"/></g>
+<path d="M16 128 C11 110 17 92 30 83 C34 66 49 53 66 49 C77 34 97 26 114 27 C130 15 152 13 168 18 C186 11 208 15 221 24 C240 23 258 33 268 45 C286 50 299 63 303 77 C317 88 323 106 320 120 C328 134 324 151 313 158 C305 168 290 171 277 167 C262 173 248 184 232 192 C214 204 184 213 162 208 C140 212 114 206 103 194 C96 188 93 181 94 174 C82 190 56 187 44 176 C27 169 16 150 16 128 Z" fill="url(#gCortex)"/>
+<g clip-path="url(#cCortex)">
+<use href="#folds" stroke="#B9786E" stroke-width="6" opacity="0.38"/>
+<use href="#folds" stroke="#F8E3DE" stroke-width="1.8" opacity="0.85" transform="translate(1.7 1.7)"/>
+<use href="#folds" stroke="#8E4A42" stroke-width="1.15"/>
+<path d="M94 174 C108 163 124 161 140 156 C164 150 190 142 214 130 C224 125 231 122 238 113" fill="none" stroke="#B9786E" stroke-width="8" opacity="0.4" stroke-linecap="round"/>
+<path d="M94 174 C108 163 124 161 140 156 C164 150 190 142 214 130 C224 125 231 122 238 113" fill="none" stroke="#7A3A33" stroke-width="2" stroke-linecap="round"/>
+</g>
+<path d="M16 128 C11 110 17 92 30 83 C34 66 49 53 66 49 C77 34 97 26 114 27 C130 15 152 13 168 18 C186 11 208 15 221 24 C240 23 258 33 268 45 C286 50 299 63 303 77 C317 88 323 106 320 120 C328 134 324 151 313 158 C305 168 290 171 277 167 C262 173 248 184 232 192 C214 204 184 213 162 208 C140 212 114 206 103 194 C96 188 93 181 94 174 C82 190 56 187 44 176 C27 169 16 150 16 128 Z" fill="none" stroke="#8E4A42" stroke-width="1.5"/>
+<line x1="80" y1="156" x2="118" y2="144" stroke="#B8431F" stroke-width="3"/>
+<g stroke="#1A1A1A" stroke-width="1.7"><line x1="172" y1="202" x2="84" y2="133" marker-end="url(#arr)"/><line x1="186" y1="196" x2="152" y2="156" marker-end="url(#arr)"/><line x1="200" y1="194" x2="203" y2="169" marker-end="url(#arr)"/></g>
+<line x1="208" y1="222" x2="220" y2="242" stroke="#1A1A1A" stroke-width="1.7"/>
+</g>
+<g class="landmark"><ellipse cx="196" cy="211" rx="32" ry="18"/><text x="196" y="211" text-anchor="middle" dominant-baseline="central">NTS</text></g>
+<g class="site" data-k="c" role="button" tabindex="0" aria-label="Control centre, prefrontal cortex"><ellipse cx="58" cy="119" rx="32" ry="18"/><text x="58" y="119" text-anchor="middle" dominant-baseline="central">PFC</text></g>
+<g class="site" data-k="r" role="button" tabindex="0" aria-label="Reward centre, orbitofrontal cortex and nucleus accumbens"><ellipse cx="60" cy="165" rx="32" ry="18"/><text x="60" y="165" text-anchor="middle" dominant-baseline="central">OFC</text><ellipse cx="136" cy="138" rx="32" ry="18"/><text x="136" y="138" text-anchor="middle" dominant-baseline="central">NAcc</text></g>
+<g class="site" data-k="h" role="button" tabindex="0" aria-label="Hunger and fullness centre, hypothalamus"><ellipse cx="204" cy="150" rx="32" ry="18"/><text x="204" y="150" text-anchor="middle" dominant-baseline="central">Hyp</text></g>
+<g class="site" data-k="b" role="button" tabindex="0" aria-label="Gut-to-brain relay, area postrema"><ellipse cx="230" cy="257" rx="32" ry="18"/><text x="230" y="257" text-anchor="middle" dominant-baseline="central">AP</text></g>
+</svg>
+</section>
+
+<style>
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:16px 0 12px}
+.tab{padding:12px 6px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;font-size:15px;line-height:1.25;min-height:48px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.choices[hidden]{display:none}
+.choice{padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;text-align:left;min-height:46px;display:flex;align-items:center;gap:8px;font-size:16px}
+.choice[aria-pressed=true]{border:2px solid var(--ink);padding:10px 13px}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+</style>
+<section class="tools" aria-label="Choose where to start">
+<div class="tabs" role="tablist" aria-label="Ways to explore">
+<button class="tab" role="tab" id="tab-s" data-tab="s" aria-selected="true" aria-controls="ch-s">What I'm noticing</button>
+<button class="tab" role="tab" id="tab-m" data-tab="m" aria-selected="false" aria-controls="ch-m">My medicine</button>
+<button class="tab" role="tab" id="tab-a" data-tab="a" aria-selected="false" aria-controls="ch-a">Brain areas</button>
+</div>
+<div class="choices" id="ch-s" role="tabpanel" aria-labelledby="tab-s"></div>
+<div class="choices" id="ch-m" role="tabpanel" aria-labelledby="tab-m" hidden></div>
+<div class="choices" id="ch-a" role="tabpanel" aria-labelledby="tab-a" hidden></div>
+</section>
+
+<style>
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 14px;margin-bottom:14px}
+.anat{font-size:14px;color:var(--muted);margin:2px 0 10px}
+.row{display:grid;grid-template-columns:118px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.row.wide{grid-template-columns:1fr}
+.row b{font-weight:600}
+.arow{display:flex;align-items:center;gap:8px;font-weight:600}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+.soft{background:var(--soft);border-radius:14px;padding:14px 18px;margin-bottom:14px;font-size:16px}
+.soft h3{font-size:16px;margin:0 0 6px}
+details{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+summary{cursor:pointer;font-weight:600;font-size:16px;padding:6px 0}
+.ev{font-size:15px;padding:10px 0;border-top:1px solid var(--line)}
+.ev:first-of-type{border-top:none}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);margin-bottom:4px}
+.ev a{color:inherit}
+.refs{font-size:13px;color:var(--muted);margin-top:4px}
+footer{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px;margin-top:24px}
+</style>
+<section id="panel" aria-live="polite">
+<div class="soft">Choose something you have noticed, the medicine you take, or a brain area. The matching parts of the brain will light up, with a short explanation.</div>
+</section>
+</div>
+
+<footer>
+<p>This page is for education. It does not replace advice from your own healthcare provider.</p>
+<p>It collects no personal information. Content last reviewed December 2026.</p>
+</footer>
+
+</main>
+<script>
+/* ============================================================
+   CONTENT. Everything a reader sees is defined in this block.
+   To change wording or add a medicine, edit here only.
+   ============================================================ */
+const COLOURS = {h:"#0F6E56", r:"#B8431F", c:"#961E8C", b:"#185FA5"};
+const SHORT = {h:"Hunger and fullness", r:"Reward", c:"Control", b:"Gut-to-brain relay"};
+
+/* References used in the evidence sections. */
+const REFS = {
+  secher:["Secher 2014","https://doi.org/10.1172/JCI75276"],
+  farr:["Farr 2016","https://doi.org/10.1007/s00125-016-3874-y"],
+  blundell:["Blundell 2017","https://doi.org/10.1111/dom.12932"],
+  friedrichsen:["Friedrichsen 2021","https://doi.org/10.1111/dom.14280"],
+  wharton:["Wharton 2023","https://doi.org/10.1002/oby.23673"],
+  bloemendaal:["van Bloemendaal 2014","https://doi.org/10.2337/db14-0849"],
+  martin:["Martin 2025","https://doi.org/10.1038/s41591-025-03774-9"],
+  liskiewicz:["Liskiewicz 2023","https://doi.org/10.1038/s42255-023-00931-7"],
+  mcmorrow:["McMorrow 2025","https://doi.org/10.1172/JCI186652"],
+  adriaenssens19:["Adriaenssens 2019","https://doi.org/10.1016/j.cmet.2019.07.013"],
+  adriaenssens23:["Adriaenssens 2023","https://doi.org/10.1172/jci.insight.164921"],
+  greenway:["Greenway 2009","https://doi.org/10.1038/oby.2008.461"],
+  wang:["Wang 2014","https://doi.org/10.1038/ijo.2013.145"],
+  billes:["Billes 2014","https://doi.org/10.1016/j.phrs.2014.04.004"],
+  gudzune:["Gudzune 2024","https://doi.org/10.1001/jama.2024.10816"],
+  sumithran:["Sumithran 2011","https://doi.org/10.1056/NEJMoa1105816"],
+  berridge:["Berridge 2009","https://doi.org/10.1016/j.physbeh.2009.02.044"],
+  hayashi:["Hayashi 2023","https://doi.org/10.3390/nu15224809"],
+  boyle:["Boyle 2018","https://doi.org/10.1016/j.molmet.2017.11.009"],
+  learned:["Learned-Coughlin 2003","https://doi.org/10.1016/s0006-3223(02)01834-6"],
+  potes:["Potes 2010","https://doi.org/10.1016/j.physbeh.2010.03.001"],
+  carvas:["Carvas 2025","https://doi.org/10.1016/j.ebiom.2025.105836"],
+  gabery:["Gabery 2020","https://doi.org/10.1172/jci.insight.133429"],
+  grill:["Grill 2012","https://doi.org/10.1016/j.cmet.2012.06.015"]
+};
+
+const FULLNESS_BOX = {title:"Two kinds of fullness", rows:[
+  ["Satiation","Feeling full during a meal, so you stop eating sooner."],
+  ["Satiety","Staying full after a meal, so hunger takes longer to return."]]};
+
+/* The four brain areas. "evidence" items are [label, text, reference keys]. */
+const AREAS = {
+  h:{title:"Hunger and fullness centre", anatomy:"Hypothalamus (Hyp)",
+     job:"Decides whether you feel hungry or full between meals.",
+     rows:[["GLP-1","Turns the fullness signal up (satiety)"],["GIP","Turns the hunger signal down"],["Bupropion","Turns the fullness signal up (satiety)"],["Naltrexone","Keeps the fullness signal switched on (satiety)"],["Phentermine","Turns the fullness signal up (satiety)"],["Topiramate","Turns the hunger signal down"]],
+     notes:[], fullness:true,
+     evidence:[
+       ["Shown in people","People taking semaglutide reported more fullness and less hunger, and ate less at test meals.",["blundell","friedrichsen"]],
+       ["Shown in people","GLP-1 receptors are present in the human hypothalamus.",["farr"]],
+       ["Shown in animals","A GLP-1 medicine acted directly on fullness (POMC) neurons in the hypothalamus.",["secher"]],
+       ["Shown in animals","GIP works through inhibitory neurons and quiets the hunger-promoting (AgRP) neurons. The exact link between the two is not yet established.",["liskiewicz","mcmorrow","adriaenssens19"]],
+       ["Shown in animals","Bupropion with naltrexone stimulated fullness (POMC) neurons. Naltrexone blocks the signal that would switch them back off.",["greenway"]],
+       ["Shown in people","After 4 weeks of naltrexone-bupropion, the hypothalamus reacted less to food cues on brain imaging.",["wang"]],
+       ["Proposed","The actions of phentermine and topiramate in this area are proposed mechanisms. They have been studied less than the others.",["gudzune"]],
+       ["Shown in people","After weight loss, hormones that drive hunger rise and hormones that signal fullness fall. These changes were still present a year later.",["sumithran"]],
+       ["Simplification","Placing satiety here and satiation in the gut-to-brain relay is a simplification. The two areas communicate constantly.",["grill"]]]},
+  r:{title:"Reward centre", anatomy:"Orbitofrontal cortex (OFC) and nucleus accumbens (NAcc)",
+     job:"The orbitofrontal cortex decides how appealing a food is. The nucleus accumbens drives the pull towards that food and the pleasure of eating it. Cravings and food noise are believed to start here.",
+     rows:[["GLP-1","Makes tempting food less compelling"],["Naltrexone","Lowers the pleasure pull of food"]],
+     notes:["Food noise has no agreed scientific definition. It is believed to involve this area."], fullness:false,
+     evidence:[
+       ["Shown in people","GLP-1 medicines reduced the brain's response to food pictures in the orbitofrontal cortex and nearby regions. Imaging shows where activity changed, not where the medicine acts.",["bloemendaal","martin"]],
+       ["Shown in people","People taking semaglutide reported fewer cravings and better craving control for up to 2 years.",["wharton","blundell"]],
+       ["Proposed","Naltrexone blocks opioid signals involved in the pleasure of food.",["billes"]],
+       ["Simplification","The two regions work closely together and their roles overlap. The division shown here is a simplification.",["berridge"]],
+       ["Not defined","Food noise is an informal term with no agreed scientific definition.",["hayashi"]],
+       ["Shown in animals","Amylin may also lower the reward value of food.",["boyle"]],
+       ["Shown in people","Bupropion has a minor action on dopamine in this part of the brain.",["learned"]]]},
+  c:{title:"Control centre", anatomy:"Prefrontal cortex (PFC)",
+     job:"Helps you pause and choose.",
+     rows:[["Bupropion","Supports self-control around food"],["Phentermine","Supports self-control around food"]],
+     notes:[], fullness:false,
+     evidence:[
+       ["Shown in people","After 4 weeks of naltrexone-bupropion, brain imaging showed more activity in regions involved in self-control when people saw food cues.",["wang"]],
+       ["Proposed","Phentermine's action in this area is a proposed mechanism.",["gudzune"]]]},
+  b:{title:"Gut-to-brain relay", anatomy:"Area postrema (AP)",
+     job:"The area postrema reads hormones and medicines directly from the blood. It passes its signals to the nucleus tractus solitarius (NTS) beside it, which also receives signals from the gut during a meal and sends them up to the rest of the brain.",
+     rows:[["Amylin","Tells the brain the meal is enough (satiation)"]],
+     notes:[], fullness:true,
+     evidence:[
+       ["Shown in animals","Amylin acts at the area postrema. Its signal passes to the NTS and on to other brain areas.",["potes"]],
+       ["Shown in animals","Cagrilintide activated neurons in this region and needed amylin receptors to lower body weight.",["carvas"]],
+       ["Shown in animals","GLP-1 and GIP also act in this region as secondary sites.",["gabery","adriaenssens23"]],
+       ["Simplification","Placing satiation here and satiety in the hypothalamus is a simplification. The two areas communicate constantly.",["grill"]]]}
+};
+
+/* Sensations: text shown, the areas that light up, and the explanation. */
+const SENSATIONS = [
+  {q:"I feel full sooner", k:["b"], x:"Fullness is building earlier in the meal, so you are satisfied with less. This is satiation."},
+  {q:"I stay full longer", k:["h"], x:"The fullness signal stays on between meals, so hunger takes longer to return. This is satiety."},
+  {q:"I\u2019m less hungry", k:["h"], x:"The hunger signal itself is turned down."},
+  {q:"I\u2019m starting to feel hungry again", k:["h"], x:"After weight loss, your body pushes hunger back up to defend its earlier weight. This is biology, and it is worth raising with your prescriber."},
+  {q:"I have fewer cravings", k:["r"], x:"Tempting food has less pull, so it is easier to pass by."},
+  {q:"I think about food less", k:["r"], x:"The background chatter about food, often called food noise, is quieter."},
+  {q:"Food is less pleasurable", k:["r"], x:"The pleasure response to food is turned down. Tell your prescriber if eating has lost its enjoyment or you are struggling to eat enough."},
+  {q:"I can stop and choose", k:["c"], x:"It is easier to pause before eating and decide what you want."},
+  {q:"I\u2019m full, but I still want to eat", k:["r"], x:"Fullness and reward are separate systems. Your fullness signals are working, but the reward centre is still active, so food can stay appealing even when you are full. Medicines can affect these systems to different degrees, so fullness may improve more than cravings do."}
+];
+
+/* Medicines: name, the signals it carries, an optional note, and what it does in each area. */
+const GLP1 = [["h","Turns the fullness signal up (satiety)"],["r","Makes tempting food less compelling"]];
+const MEDICINES = [
+  {n:"Semaglutide", s:"GLP-1", note:"", a:GLP1},
+  {n:"Orforglipron", s:"GLP-1", note:"", a:GLP1},
+  {n:"Tirzepatide", s:"GLP-1 plus GIP", note:"", a:[["h","Turns the fullness signal up (satiety) and the hunger signal down"],["r","Makes tempting food less compelling"]]},
+  {n:"Cagrilintide-semaglutide", s:"GLP-1 plus amylin", note:"Not yet approved in Canada. Awaiting a Health Canada decision, as of December 2026.", a:[["b","Tells the brain the meal is enough (satiation)"],["h","Turns the fullness signal up (satiety)"],["r","Makes tempting food less compelling"]]},
+  {n:"Naltrexone-bupropion", s:"Naltrexone plus bupropion", note:"", a:[["h","Turns the fullness signal up and keeps it switched on (satiety)"],["r","Lowers the pleasure pull of food"],["c","Supports self-control around food"]]},
+  {n:"Phentermine-topiramate", s:"Phentermine plus topiramate", note:"Available in the United States only.", a:[["h","Turns the fullness signal up (satiety) and the hunger signal down"],["c","Supports self-control around food"]]}
+];
+/* ===================== END OF CONTENT ===================== */
+
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+const esc = t => String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+function softBox(box){
+  return '<div class="soft"><h3>' + esc(box.title) + '</h3>' +
+    box.rows.map(r => '<div class="row"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>').join("") + '</div>';
+}
+function evidenceHtml(area){
+  const items = area.evidence.map(e => {
+    const links = e[2].map(k => '<a href="' + REFS[k][1] + '" target="_blank" rel="noopener">' + esc(REFS[k][0]) + '</a>').join(", ");
+    return '<div class="ev"><span class="tag">' + esc(e[0]) + '</span><div>' + esc(e[1]) + '</div><div class="refs">' + links + '</div></div>';
+  }).join("");
+  return '<details><summary>Show me the evidence</summary>' + items + '</details>';
+}
+function areaCard(k){
+  const d = AREAS[k];
+  let h = '<div class="card"><h2>' + esc(d.title) + '</h2><p class="anat">' + esc(d.anatomy) + '</p><p>' + esc(d.job) + '</p>';
+  h += d.rows.map(r => '<div class="row"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></div>').join("");
+  h += d.notes.map(n => '<p class="note">' + esc(n) + '</p>').join("");
+  h += evidenceHtml(d) + '</div>';
+  if (d.fullness) h += softBox(FULLNESS_BOX);
+  return h;
+}
+function draw(keys, html, sel){
+  $("#panel").innerHTML = html;
+  $$(".site").forEach(g => {
+    g.classList.toggle("on", keys.indexOf(g.dataset.k) > -1);
+  });
+  $$(".choice").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === sel ? "true" : "false"));
+}
+function showArea(k){ draw([k], areaCard(k), "a" + k); }
+function showSensation(i){
+  const s = SENSATIONS[i];
+  let h = '<div class="soft"><h3>\u201C' + esc(s.q) + '\u201D</h3><div>' + esc(s.x) + '</div></div>';
+  h += s.k.length === 1 ? areaCard(s.k[0]) : '<p class="note">Tap one of the highlighted areas on the brain to see what acts there.</p>';
+  draw(s.k, h, "s" + i);
+}
+function showMedicine(i){
+  const d = MEDICINES[i];
+  let h = '<div class="card"><h2>' + esc(d.n) + '</h2><p class="anat">' + esc(d.s) + '</p>';
+  h += d.a.map(x => '<div class="row"><span class="arow"><span class="dot" style="background:' + COLOURS[x[0]] + '"></span>' + esc(SHORT[x[0]]) + '</span><span>' + esc(x[1]) + '</span></div>').join("");
+  if (d.note) h += '<p class="note">' + esc(d.note) + '</p>';
+  h += '<p class="note">Tap a highlighted area on the brain to learn more about it.</p></div>' + softBox(FULLNESS_BOX);
+  draw(d.a.map(x => x[0]), h, "m" + i);
+}
+
+/* Build the three sets of choices. */
+$("#ch-s").innerHTML = SENSATIONS.map((s, i) => '<button class="choice" data-id="s' + i + '" aria-pressed="false">' + esc(s.q) + '</button>').join("");
+$("#ch-m").innerHTML = MEDICINES.map((m, i) => '<button class="choice" data-id="m' + i + '" aria-pressed="false">' + esc(m.n) + '</button>').join("");
+$("#ch-a").innerHTML = ["h","r","c","b"].map(k => '<button class="choice" data-id="a' + k + '" aria-pressed="false"><span class="dot" style="background:' + COLOURS[k] + '"></span>' + esc(AREAS[k].title) + '</button>').join("");
+
+document.addEventListener("click", e => {
+  const tab = e.target.closest(".tab");
+  if (tab){
+    $$(".tab").forEach(t => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+    ["s","m","a"].forEach(id => { $("#ch-" + id).hidden = id !== tab.dataset.tab; });
+    return;
+  }
+  const choice = e.target.closest(".choice");
+  if (choice){
+    const id = choice.dataset.id, kind = id[0], rest = id.slice(1);
+    if (kind === "s") showSensation(Number(rest));
+    else if (kind === "m") showMedicine(Number(rest));
+    else showArea(rest);
+    return;
+  }
+  const site = e.target.closest(".site");
+  if (site) showArea(site.dataset.k);
+});
+document.addEventListener("keydown", e => {
+  const site = e.target.closest && e.target.closest(".site");
+  if (site && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); showArea(site.dataset.k); }
+});
+</script>
+</body>
+</html>
